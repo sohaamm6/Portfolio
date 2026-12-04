@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soham Deshmukh — Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Soham Deshmukh: MCA student building full-stack web apps and data tools with React, Node.js, MongoDB and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#e9eefc; --bg2:#f6e9f4; --bg3:#e3f4f1;
+  --ink:#1b2033; --muted:#566079;
+  --glass:rgba(255,255,255,.52); --glass-strong:rgba(255,255,255,.72);
+  --edge:rgba(255,255,255,.75); --shadow:0 10px 40px rgba(60,70,120,.12);
+  --accent:#4f6bed; --accent-ink:#fff;
+  --orb1:#8fa8ff; --orb2:#f2a6d8; --orb3:#8fe0cf;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#161a2e; --bg2:#1f1830; --bg3:#122429;
+    --ink:#eef0fa; --muted:#a6aecb;
+    --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.12);
+    --edge:rgba(255,255,255,.16); --shadow:0 10px 40px rgba(0,0,0,.35);
+    --accent:#9db0ff; --accent-ink:#141831;
+    --orb1:#3b4fd0; --orb2:#8a2f7a; --orb3:#1f7f73;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#161a2e; --bg2:#1f1830; --bg3:#122429;
+  --ink:#eef0fa; --muted:#a6aecb;
+  --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.12);
+  --edge:rgba(255,255,255,.16); --shadow:0 10px 40px rgba(0,0,0,.35);
+  --accent:#9db0ff; --accent-ink:#141831;
+  --orb1:#3b4fd0; --orb2:#8a2f7a; --orb3:#1f7f73;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink); line-height:1.6; min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3)) fixed;
+  -webkit-font-smoothing:antialiased;
+}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.orbs i:nth-child(1){width:420px;height:420px;background:var(--orb1);top:-120px;left:-100px}
+.orbs i:nth-child(2){width:380px;height:380px;background:var(--orb2);top:35%;right:-120px}
+.orbs i:nth-child(3){width:360px;height:360px;background:var(--orb3);bottom:-120px;left:25%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+.glass{
+  background:var(--glass); border:1px solid var(--edge); border-radius:22px;
+  backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:var(--shadow);
+}
+/* nav */
+header{position:sticky;top:14px;z-index:10;margin-top:14px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;border-radius:999px}
+nav .logo{font-weight:700;letter-spacing:-.01em}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav ul a{padding:7px 14px;border-radius:999px;color:var(--muted);font-size:.95rem;transition:background .2s,color .2s}
+nav ul a:hover{background:var(--glass-strong);color:var(--ink)}
+#theme{border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+/* sections */
+section{padding:84px 0 0}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);letter-spacing:-.02em;font-weight:650;margin-bottom:26px}
+p.lead{color:var(--muted);max-width:62ch}
+/* hero */
+.hero{padding-top:90px}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:1;letter-spacing:-.045em;font-weight:700;font-variation-settings:"opsz" 96}
+.hero .role{margin:20px 0 14px;font-size:clamp(1.1rem,2.2vw,1.4rem);color:var(--muted);font-weight:400}
+.hero .lead{margin-bottom:30px}
+.hero-in{padding:clamp(28px,5vw,56px);animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:550;border:1px solid var(--edge);background:var(--glass-strong);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--muted);font-size:.95rem}
+/* about / education */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.pad{padding:28px}
+.pad h3{font-size:1.05rem;margin-bottom:6px}
+.pad small{color:var(--muted);display:block}
+.edu+.edu{margin-top:20px;padding-top:20px;border-top:1px solid var(--edge)}
+.pill{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;font-size:.82rem;background:var(--glass-strong);border:1px solid var(--edge)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{padding:5px 13px;border-radius:999px;font-size:.9rem;background:var(--glass-strong);border:1px solid var(--edge)}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj{display:flex;flex-direction:column;padding:30px;min-height:230px;transition:transform .25s}
+.proj:hover{transform:translateY(-4px)}
+.proj h3{font-size:1.4rem;letter-spacing:-.02em;margin-bottom:10px}
+.proj p{color:var(--muted);flex:1}
+.proj .go{margin-top:22px;font-weight:600;color:var(--accent);display:inline-flex;gap:8px;align-items:center}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+.more .pad p{color:var(--muted);font-size:.95rem;margin-top:6px}
+/* contact */
+.contact{text-align:center;padding:clamp(32px,6vw,64px)}
+.contact h2{margin-bottom:12px}
+.contact .lead{margin:0 auto 28px}
+.contact .btns{justify-content:center}
+footer{padding:50px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){
+  nav ul{display:none}
+  .two,.projects{grid-template-columns:1fr}
+  section{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@supports not (backdrop-filter:blur(1px)){.glass{background:var(--glass-strong)}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="wrap">
+  <nav class="glass" aria-label="Main">
+    <a class="logo" href="#top">Soham Deshmukh</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="glass hero-in">
+      <h1>Soham Deshmukh</h1>
+      <p class="role">Full-stack developer and MCA student</p>
+      <p class="lead">I build responsive web apps with React, Node.js and MongoDB, and turn messy data into clear dashboards and models with Python.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="mailto:sohamdeshmukh92099@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/sohaamm6" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="facts">
+        <span>Ahilyanagar, Maharashtra</span>
+        <span>Open to entry-level technical roles</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="two">
+      <div class="glass pad">
+        <p class="lead" style="max-width:none">I hold a BCA and am now pursuing a Master of Computer Applications, focused on advanced software engineering, cloud computing and enterprise data architectures. I enjoy building user-centric interfaces and translating complex data into practical solutions.</p>
+        <p class="lead" style="max-width:none;margin-top:14px">I'm looking for an entry-level technical role where I can apply my software development skills and help ship useful digital products.</p>
+      </div>
+      <div class="glass pad">
+        <h3>Core strengths</h3>
+        <div class="chips">
+          <span>Data-driven design</span><span>Agile problem-solving</span><span>Cross-functional teamwork</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="glass pad"><h3>Web development</h3><div class="chips"><span>Full-stack</span><span>Front-end design</span><span>Responsive design</span><span>React</span><span>Node.js</span></div></div>
+      <div class="glass pad"><h3>Languages &amp; databases</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>MongoDB</span></div></div>
+      <div class="glass pad"><h3>Data science</h3><div class="chips"><span>Data cleaning</span><span>Tableau</span><span>Matplotlib</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span></div></div>
+      <div class="glass pad"><h3>Developer tools</h3><div class="chips"><span>Visual Studio Code</span><span>Git</span><span>GitHub</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <a class="glass proj" href="https://github.com/sohaamm6/Rigora-" target="_blank" rel="noopener">
+        <h3>Rigora</h3>
+        <p>A hands-on project built as part of my full-stack work. Browse the source code, structure and README on GitHub.</p>
+        <span class="go">View on GitHub ↗</span>
+      </a>
+      <a class="glass proj" href="https://github.com/sohaamm6/Web-client-assesment" target="_blank" rel="noopener">
+        <h3>Web Client Assessment</h3>
+        <p>A web client assessment project focused on clean front-end structure and a working user interface. Full code is on GitHub.</p>
+        <span class="go">View on GitHub ↗</span>
+      </a>
+    </div>
+    <div class="more">
+      <div class="glass pad"><h3>Full-stack web applications</h3><p>End-to-end responsive sites using React for interaction, with Node.js and MongoDB handling scalable backend operations.</p></div>
+      <div class="glass pad"><h3>Data analysis &amp; ML dashboards</h3><p>Cleaned and analysed large datasets with pandas and NumPy, built predictive models with scikit-learn, and visualised results in Tableau and Matplotlib.</p></div>
+      <div class="glass pad"><h3>Interactive UI components</h3><p>Lightweight interfaces in native JavaScript, HTML and CSS, tuned for performance and cross-browser responsiveness.</p></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="glass pad">
+      <div class="edu">
+        <h3>Master of Computer Applications (MCA)</h3>
+        <small>Advanced Software Engineering, Cloud Computing, Enterprise Data Architectures</small>
+        <span class="pill">Pursuing</span>
+      </div>
+      <div class="edu">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <small>St. Vivekanand English School, Ahilyanagar</small>
+        <span class="pill">August 2023 – May 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="glass contact">
+      <h2>Let's work together</h2>
+      <p class="lead">I'm open to entry-level roles and collaborations. Send me a message and I'll reply soon.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:sohamdeshmukh92099@gmail.com">sohamdeshmukh92099@gmail.com</a>
+        <a class="btn" href="tel:+919209999145">+91 92099 99145</a>
+        <a class="btn" href="https://github.com/sohaamm6" target="_blank" rel="noopener">github.com/sohaamm6</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Soham Deshmukh</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark = root.getAttribute('data-theme')==='dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
